@@ -1,0 +1,21 @@
+{
+  "name": "reddit-alert-service",
+  "version": "1.0.0",
+  "description": "Reddit alert service for monitoring subreddits with AI-powered filtering",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "npm run dev -w @reddit-alert/server",
+    "dev:web": "npm run dev -w @reddit-alert/web",
+    "build": "npm run build -w @reddit-alert/server && npm run build -w @reddit-alert/web",
+    "start": "npm run start -w @reddit-alert/server",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
